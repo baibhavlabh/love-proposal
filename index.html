@@ -4,431 +4,231 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Surprise for Aagya ❤️</title>
+    
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&family=Playfair+Display:italic,wght@1,600&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for Professional Animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
     <style>
         :root {
-            --rose: #ffc0cb;
-            --deep-rose: #ff85a2;
-            --soft-white: #fffafa;
-            --text: #5d4037;
+            --rose: #FFC0CB;
+            --deep-rose: #FF85A2;
+            --soft-white: #FFFAFA;
+            --text: #5D4037;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
         body { background: var(--soft-white); color: var(--text); overflow-x: hidden; }
 
         /* --- 1. GIFT UNBOXING (INTRO) --- */
         #gift-overlay {
             position: fixed; inset: 0; background: white; z-index: 9999;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: 1s ease-in-out;
         }
         .box {
-            width: 150px; height: 150px; background: var(--rose); position: relative;
+            width: 140px; height: 140px; background: var(--rose); position: relative;
             cursor: pointer; display: flex; justify-content: center; align-items: center;
-            border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            animation: bounce 2s infinite;
+            border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: heartBeat 1.5s infinite; font-size: 50px;
         }
-        .box::after { content: ''; position: absolute; width: 20px; height: 100%; background: var(--deep-rose); }
-        .box::before { content: ''; position: absolute; height: 20px; width: 100%; background: var(--deep-rose); }
-        @keyframes bounce { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-20px) rotate(5deg); } }
+        .box::after { content: ''; position: absolute; width: 25px; height: 100%; background: var(--deep-rose); }
+        .box::before { content: ''; position: absolute; height: 25px; width: 100%; background: var(--deep-rose); }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1); }
+        }
 
         /* --- 2. LAYOUT --- */
-        .container { width: 90%; max-width: 800px; margin: 0 auto; display: none; }
-        section { min-height: 100vh; padding: 80px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .container { width: 90%; max-width: 700px; margin: 0 auto; display: none; opacity: 0; }
+        section { min-height: 100vh; padding: 60px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 
         .title { font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem, 8vw, 4rem); color: var(--deep-rose); margin-bottom: 20px; }
+        
         .glass-card {
-            background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);
-            padding: 40px; border-radius: 30px; border: 1px solid white;
-            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.2); width: 100%; margin: 20px 0;
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px);
+            padding: 30px; border-radius: 25px; border: 1px solid white;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2); width: 100%; margin: 20px 0;
         }
 
         /* --- 3. VOUCHER SYSTEM --- */
         .merch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; }
         .voucher {
-            background: white; padding: 20px; border-radius: 15px; border: 2px dashed var(--rose);
-            cursor: pointer; transition: 0.3s;
+            background: white; padding: 15px; border-radius: 15px; border: 2px dashed var(--rose);
+            cursor: pointer; transition: 0.3s; font-weight: 600; font-size: 0.9rem;
         }
-        .voucher:hover { background: var(--rose); color: white; transform: scale(1.05); }
+        .voucher:hover { background: var(--rose); color: white; transform: translateY(-5px); }
 
-        /* --- 4. SARCASM GAME --- */
-        .game-box { margin-top: 40px; position: relative; min-height: 200px; width: 100%; }
-        .btn { padding: 15px 40px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; margin: 10px; }
-        #yes-game { background: var(--deep-rose); color: white; font-size: 1.2rem; }
-        #no-game { background: #eee; color: #777; position: absolute; left: 50%; transform: translateX(-50%); }
+        /* --- 4. THE PROPOSAL GAME --- */
+        .game-box { margin-top: 40px; position: relative; height: 150px; width: 100%; }
+        .btn { padding: 15px 40px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        #yes-btn { background: var(--deep-rose); color: white; font-size: 1.2rem; z-index: 10; position: relative; }
+        #no-btn { background: #eee; color: #888; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 
-        /* --- 5. THE HUGE PARAGRAPH --- */
-        #final-letter { display: none; margin-top: 30px; font-style: italic; font-size: 1.1rem; line-height: 1.8; color: #444; text-align: justify; }
+        /* --- 5. THE RESPONSE --- */
+        #final-letter { display: none; margin-top: 30px; line-height: 1.8; text-align: justify; padding: 20px; border-top: 1px solid var(--rose); }
 
         /* --- 6. REPLY FORM --- */
-        form { width: 100%; display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
-        textarea { padding: 20px; border-radius: 20px; border: 1px solid var(--rose); width: 100%; min-height: 150px; outline: none; }
-        .send-btn { background: var(--deep-rose); color: white; padding: 15px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; }
+        #reply-section { margin-top: 50px; width: 100%; }
+        textarea { 
+            width: 100%; min-height: 120px; padding: 20px; border-radius: 20px; 
+            border: 2px solid var(--rose); outline: none; resize: none; margin-top: 15px;
+        }
+        .send-btn { 
+            background: var(--deep-rose); color: white; padding: 15px 40px; 
+            border-radius: 50px; border: none; margin-top: 15px; cursor: pointer; font-weight: bold;
+        }
 
-        /* --- ROSE PETALS --- */
-        .petal { position: fixed; top: -10%; pointer-events: none; z-index: 1000; }
+        .petal { position: fixed; top: -10%; pointer-events: none; z-index: 999; }
     </style>
 </head>
 <body>
 
-    <!-- Intro Surprise -->
-    <div id="gift-overlay" onclick="openGift()">
-        <div class="box">🎁</div>
-        <h2 style="margin-top: 20px; color: var(--deep-rose);">Aagya, a gift for you...</h2>
-        <p style="font-size: 0.8rem; opacity: 0.6;">(Click the box to open)</p>
-    </div>
-
-    <div class="container" id="main-content">
-        
-        <!-- Header -->
-        <section>
-            <h1 class="title">My Dearest Aagya</h1>
-            <p>I know I say I love you a lot, but today, I wanted to show you exactly how much. Scroll down to see our story.</p>
-            <div style="margin-top: 40px; animation: bounce 2s infinite;">👇</div>
-        </section>
-
-        <!-- Memories -->
-        <section>
-            <h2 class="title">Remember When...</h2>
-            <div class="glass-card">
-                <h3>The Oyster Surprise 🏨</h3>
-                <p>I can still see your face when you realized I was at your hostel. You were in Oyster, totally caught off guard. That instant of pure happiness on your face? That's my favorite version of you.</p>
-            </div>
-            <div class="glass-card">
-                <h3>Our First Day ✨</h3>
-                <p>The nervousness, the laughs, and finally, those first hugs and kisses. It felt like the world started making sense that day. I knew then that I never wanted to let go.</p>
-            </div>
-            <div class="glass-card">
-                <h3>Two Hours of Us ⏳</h3>
-                <p>The last time we met, we spent two hours just talking and being together. People say time is money, but with you, time is magic. I could spend a lifetime in those two hours.</p>
-            </div>
-        </section>
-
-        <!-- Merch -->
-        <section>
-            <h2 class="title">Redeem Your Love Vouchers</h2>
-            <p style="margin-bottom: 20px;">Click to claim your forever gifts!</p>
-            <div class="merch-grid">
-                <div class="voucher" onclick="alert('Claimed! Get ready for the sweetest ice cream date! 🍦')">🍦 Late Night Ice Cream</div>
-                <div class="voucher" onclick="alert('Claimed! I\'ll watch whatever you want, as long as I\'m with you! 🎬')">🎬 1x Movie Choice</div>
-                <div class="voucher" onclick="alert('Claimed! My arms are always open for you. 🫂')">🫂 A Long Warm Hug</div>
-                <div class="voucher" onclick="alert('Claimed! You deserve all the flowers in the world. 💐')">💐 Custom Bouquet</div>
-                <div class="voucher" onclick="alert('Claimed! 💋💋💋')">💋 Infinite Kisses</div>
-                <div class="voucher" onclick="alert('Claimed! Cozy times ahead! 🧸')">🧸 Cuddling Session</div>
-            </div>
-        </section>
-
-        <!-- The Game & Proposal -->
-        <section>
-            <div class="glass-card">
-                <h2 class="title">Do you like this surprise?</h2>
-                <div class="game-box">
-                    <button class="btn" id="yes-game" onclick="showTrueLove()">YES! I love it ❤️</button>
-                    <button class="btn" id="no-game" onclick="sarcasmLoop()">No</button>
-                </div>
-
-                <!-- Hidden Paragraph -->
-                <div id="final-letter">
-                    <p>Aagya, you are the most incredible person I have ever known. From the way you smile when you're surprised to the way you make two hours feel like a second—everything about you is a gift. I don't just want a date; I want to be the person who holds your hand through everything. I promise to always bring you ice cream, to listen to your stories, and to hug you until all your worries fade away. You aren't just my girlfriend; you're my best friend and my peace. Will you please go on a very special date with me? I promise to make it as beautiful as you are.</p>
-                    <h3 style="margin-top: 20px; color: var(--deep-rose);">I LOVE YOU!</h3>
-                </div>
-            </div>
-        </section>
-
-        <!-- Reply Section -->
-        <section>
-            <h2 class="title">Leave a Message for Me</h2>
-            <p>Write your reply here, and it will be sent directly to my heart (and Gmail).</p>
-            <!-- REPLACEMENT INSTRUCTION: Put your Formspree URL below -->
-            <form action="<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Surprise for Aagya ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&family=Playfair+Display:italic,wght@1,600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <style>
-        :root {
-            --rose: #ffc0cb;
-            --deep-rose: #ff85a2;
-            --soft-white: #fffafa;
-            --text: #5d4037;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
-        body { background: var(--soft-white); color: var(--text); overflow-x: hidden; }
-
-        /* --- 1. GIFT UNBOXING (INTRO) --- */
-        #gift-overlay {
-            position: fixed; inset: 0; background: white; z-index: 9999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-        }
-        .box {
-            width: 150px; height: 150px; background: var(--rose); position: relative;
-            cursor: pointer; display: flex; justify-content: center; align-items: center;
-            border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            animation: bounce 2s infinite;
-        }
-        .box::after { content: ''; position: absolute; width: 20px; height: 100%; background: var(--deep-rose); }
-        .box::before { content: ''; position: absolute; height: 20px; width: 100%; background: var(--deep-rose); }
-        @keyframes bounce { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-20px) rotate(5deg); } }
-
-        /* --- 2. LAYOUT --- */
-        .container { width: 90%; max-width: 800px; margin: 0 auto; display: none; }
-        section { min-height: 100vh; padding: 80px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-
-        .title { font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem, 8vw, 4rem); color: var(--deep-rose); margin-bottom: 20px; }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);
-            padding: 40px; border-radius: 30px; border: 1px solid white;
-            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.2); width: 100%; margin: 20px 0;
-        }
-
-        /* --- 3. VOUCHER SYSTEM --- */
-        .merch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; }
-        .voucher {
-            background: white; padding: 20px; border-radius: 15px; border: 2px dashed var(--rose);
-            cursor: pointer; transition: 0.3s;
-        }
-        .voucher:hover { background: var(--rose); color: white; transform: scale(1.05); }
-
-        /* --- 4. SARCASM GAME --- */
-        .game-box { margin-top: 40px; position: relative; min-height: 200px; width: 100%; }
-        .btn { padding: 15px 40px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; margin: 10px; }
-        #yes-game { background: var(--deep-rose); color: white; font-size: 1.2rem; }
-        #no-game { background: #eee; color: #777; position: absolute; left: 50%; transform: translateX(-50%); }
-
-        /* --- 5. THE HUGE PARAGRAPH --- */
-        #final-letter { display: none; margin-top: 30px; font-style: italic; font-size: 1.1rem; line-height: 1.8; color: #444; text-align: justify; }
-
-        /* --- 6. REPLY FORM --- */
-        form { width: 100%; display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
-        textarea { padding: 20px; border-radius: 20px; border: 1px solid var(--rose); width: 100%; min-height: 150px; outline: none; }
-        .send-btn { background: var(--deep-rose); color: white; padding: 15px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; }
-
-        /* --- ROSE PETALS --- */
-        .petal { position: fixed; top: -10%; pointer-events: none; z-index: 1000; }
-    </style>
-</head>
-<body>
+    <!-- Start Music (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.mboxdrive.com/John%20Legend%20-%20All%20of%20Me.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- Intro Surprise -->
     <div id="gift-overlay" onclick="openGift()">
         <div class="box">🎁</div>
-        <h2 style="margin-top: 20px; color: var(--deep-rose);">Aagya, a gift for you...</h2>
-        <p style="font-size: 0.8rem; opacity: 0.6;">(Click the box to open)</p>
+        <h2 style="margin-top: 25px; color: var(--deep-rose);">For Aagya Mainali Labh</h2>
+        <p style="margin-top: 10px; opacity: 0.6; letter-spacing: 1px;">TAP THE BOX TO UNWRAP</p>
     </div>
 
     <div class="container" id="main-content">
         
-        <!-- Header -->
         <section>
-            <h1 class="title">My Dearest Aagya</h1>
-            <p>I know I say I love you a lot, but today, I wanted to show you exactly how much. Scroll down to see our story.</p>
-            <div style="margin-top: 40px; animation: bounce 2s infinite;">👇</div>
+            <h1 class="title">Hi Beautiful</h1>
+            <p style="font-size: 1.2rem;">I wanted to create something as special as you are. Scroll down to see why you're my favorite human.</p>
+            <div style="margin-top: 30px; font-size: 25px;">✨</div>
         </section>
 
-        <!-- Memories -->
         <section>
-            <h2 class="title">Remember When...</h2>
+            <h2 class="title">Core Memories</h2>
             <div class="glass-card">
-                <h3>The Oyster Surprise 🏨</h3>
-                <p>I can still see your face when you realized I was at your hostel. You were in Oyster, totally caught off guard. That instant of pure happiness on your face? That's my favorite version of you.</p>
+                <h3>The Surprise 🏨</h3>
+                <p>Remember Oyster? Seeing you so happy and surprised when I showed up at your hostel... that's the moment I knew I'd do anything to see you smile like that every day.</p>
             </div>
             <div class="glass-card">
-                <h3>Our First Day ✨</h3>
-                <p>The nervousness, the laughs, and finally, those first hugs and kisses. It felt like the world started making sense that day. I knew then that I never wanted to let go.</p>
+                <h3>First Hugs & Kisses ✨</h3>
+                <p>Our first date. The nervous energy, the way we finally clicked, and that first hug. It wasn't just a date; it was the start of 'us'.</p>
             </div>
             <div class="glass-card">
-                <h3>Two Hours of Us ⏳</h3>
-                <p>The last time we met, we spent two hours just talking and being together. People say time is money, but with you, time is magic. I could spend a lifetime in those two hours.</p>
+                <h3>Two Hours of Magic ⏳</h3>
+                <p>The last time we met, two hours felt like two minutes. I could talk to you forever and still feel like we just started.</p>
             </div>
         </section>
 
-        <!-- Merch -->
         <section>
-            <h2 class="title">Redeem Your Love Vouchers</h2>
-            <p style="margin-bottom: 20px;">Click to claim your forever gifts!</p>
+            <h2 class="title">Gift Vouchers</h2>
             <div class="merch-grid">
-                <div class="voucher" onclick="alert('Claimed! Get ready for the sweetest ice cream date! 🍦')">🍦 Late Night Ice Cream</div>
-                <div class="voucher" onclick="alert('Claimed! I\'ll watch whatever you want, as long as I\'m with you! 🎬')">🎬 1x Movie Choice</div>
-                <div class="voucher" onclick="alert('Claimed! My arms are always open for you. 🫂')">🫂 A Long Warm Hug</div>
-                <div class="voucher" onclick="alert('Claimed! You deserve all the flowers in the world. 💐')">💐 Custom Bouquet</div>
-                <div class="voucher" onclick="alert('Claimed! 💋💋💋')">💋 Infinite Kisses</div>
-                <div class="voucher" onclick="alert('Claimed! Cozy times ahead! 🧸')">🧸 Cuddling Session</div>
+                <div class="voucher" onclick="claim('Ice Cream Date! 🍦')">🍦 Late Night Ice Cream</div>
+                <div class="voucher" onclick="claim('Your Movie Choice! 🎬')">🎬 1x Movie Choice</div>
+                <div class="voucher" onclick="claim('The Longest Hug! 🫂')">🫂 Long Warm Hugs</div>
+                <div class="voucher" onclick="claim('Custom Flowers! 💐')">💐 Custom Bouquet</div>
+                <div class="voucher" onclick="claim('Kiss Coupon! 💋')">💋 Infinite Kisses</div>
+                <div class="voucher" onclick="claim('Cuddle Session! 🧸')">🧸 Cuddles</div>
             </div>
         </section>
 
-        <!-- The Game & Proposal -->
         <section>
             <div class="glass-card">
-                <h2 class="title">Do you like this surprise?</h2>
+                <h2 class="title">One Question...</h2>
+                <p>Do you like this little surprise?</p>
+                
                 <div class="game-box">
-                    <button class="btn" id="yes-game" onclick="showTrueLove()">YES! I love it ❤️</button>
-                    <button class="btn" id="no-game" onclick="sarcasmLoop()">No</button>
+                    <button class="btn" id="yes-btn" onclick="sayYes()">YES! ❤️</button>
+                    <button class="btn" id="no-btn" onclick="sarcasm()">No</button>
                 </div>
 
-                <!-- Hidden Paragraph -->
                 <div id="final-letter">
-                    <p>Aagya, you are the most incredible person I have ever known. From the way you smile when you're surprised to the way you make two hours feel like a second—everything about you is a gift. I don't just want a date; I want to be the person who holds your hand through everything. I promise to always bring you ice cream, to listen to your stories, and to hug you until all your worries fade away. You aren't just my girlfriend; you're my best friend and my peace. Will you please go on a very special date with me? I promise to make it as beautiful as you are.</p>
-                    <h3 style="margin-top: 20px; color: var(--deep-rose);">I LOVE YOU!</h3>
+                    <p>Aagya, you make life so much better just by being in it. I don't just want a date; I want to be the person who makes you laugh when you're tired and holds you when you're stressed. You are my peace. Will you go on a very special date with me? I promise to make it perfect.</p>
+                    <h3 style="margin-top: 20px; color: var(--deep-rose);">I Love You!</h3>
                 </div>
             </div>
         </section>
 
-        <!-- Reply Section -->
-        <section>
-            <h2 class="title">Leave a Message for Me</h2>
-            <p>Write your reply here, and it will be sent directly to my heart (and Gmail).</p>
-            <!-- REPLACEMENT INSTRUCTION: Put your Formspree URL below -->
-            <form action="https://formspree.io/f/PASTE_YOUR_FORMSPREE_URL_HERE" method="POST">
-                <textarea name="message" placeholder="Write something sweet, Aagya..." required></textarea>
-                <input type="hidden" name="_subject" value="Aagya Replied to your Website!">
+        <section id="reply-section">
+            <h2 class="title">Your Reply</h2>
+            <p>Write whatever you're feeling right now...</p>
+            <!-- FORM FIXED: Paste your Formspree ID only in the action below -->
+            <form action="https://formspree.io/f/YOUR_ID_HERE" method="POST">
+                <textarea name="Aagya_Message" placeholder="Write to me here..." required></textarea>
                 <button type="submit" class="send-btn">Send My Reply 💌</button>
             </form>
         </section>
 
-        <footer style="padding: 40px; opacity: 0.5; font-size: 0.8rem;">
-            Always Yours. ❤️
-        </footer>
     </div>
 
     <script>
-        const sarcasmMessages = [
-            "Huh? Click Yes na!",
-            "Seriously? 🤨",
-            "Bro... why? 💀",
-            "But... I spent hours on this! 😭",
-            "Are you testing my patience? lol",
-            "Nice try, but No is not an option.",
-            "Bro, seriously? Again? 😂",
-            "Okay, now you're just being mean 🥺",
-            "Click YES or I'll eat your ice cream 🍦",
-            "ERROR: 'No' button is broken. Use 'Yes'."
-        ];
+        const sarcasmMsgs = ["Are you sure? 🤨", "Aagya, seriously? 😂", "Wait, try again! ✨", "My finger slipped, you meant Yes? 😉", "Don't be shy! ❤️", "ERROR: Only Yes works!"];
         let sarcasmIndex = 0;
+        let petalInterval;
 
         function openGift() {
-            gsap.to("#gift-overlay", { y: "-100%", duration: 1.2, ease: "power4.inOut" });
-            document.querySelector('.container').style.display = "block";
-            createPetals();
-            // Start Music (Auto-play might be blocked by browser until first click)
-            const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); // Example music
-            // Note: You can replace with a YouTube embed if preferred
-        }
+            // Play Music
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Autoplay blocked, waiting for more interaction."));
 
-        function sarcasmLoop() {
-            const noBtn = document.getElementById('no-game');
-            noBtn.innerText = sarcasmMessages[sarcasmIndex];
-            sarcasmIndex = (sarcasmIndex + 1) % sarcasmMessages.length;
+            // Animation
+            gsap.to("#gift-overlay", { y: "-100%", duration: 1.2, ease: "power4.inOut", onComplete: () => {
+                document.getElementById('gift-overlay').style.display = "none";
+            }});
             
-            // Move the button a bit
-            const x = Math.random() * 50 - 25;
-            const y = Math.random() * 50 - 25;
-            noBtn.style.transform = `translate(${x}px, ${y}px) translateX(-50%)`;
+            document.getElementById('main-content').style.display = "block";
+            gsap.to(".container", { opacity: 1, duration: 1, delay: 0.5 });
+            
+            startPetals();
         }
 
-        function showTrueLove() {
+        function sarcasm() {
+            const btn = document.getElementById('no-btn');
+            btn.innerText = sarcasmMsgs[sarcasmIndex];
+            sarcasmIndex = (sarcasmIndex + 1) % sarcasmMsgs.length;
+            
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 100;
+            gsap.to(btn, { x: x, y: y, duration: 0.3 });
+        }
+
+        function sayYes() {
+            document.getElementById('no-btn').style.display = "none";
             document.getElementById('final-letter').style.display = "block";
-            document.getElementById('no-game').style.display = "none";
             gsap.from("#final-letter", { opacity: 0, y: 20, duration: 1 });
-            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
         }
 
-        function createPetals() {
-            setInterval(() => {
+        function claim(item) {
+            alert("Voucher Activated: " + item + " I'll keep my promise! ❤️");
+        }
+
+        function startPetals() {
+            if(petalInterval) return; // Prevent duplicates
+            petalInterval = setInterval(() => {
                 const petal = document.createElement('div');
                 petal.innerHTML = "🌸";
-                petal.classList.add('petal');
+                petal.className = 'petal';
                 petal.style.left = Math.random() * 100 + "vw";
-                petal.style.fontSize = Math.random() * 20 + 10 + "px";
                 document.body.appendChild(petal);
 
                 gsap.to(petal, {
                     y: window.innerHeight + 100,
                     x: (Math.random() - 0.5) * 200,
                     rotation: 360,
-                    duration: Math.random() * 5 + 5,
+                    duration: Math.random() * 4 + 4,
                     ease: "none",
                     onComplete: () => petal.remove()
                 });
-            }, 300);
-        }
-    </script>
-</body>
-</html>" method="POST">
-                <textarea name="message" placeholder="Write something sweet, Aagya..." required></textarea>
-                <input type="hidden" name="_subject" value="Aagya Replied to your Website!">
-                <button type="submit" class="send-btn">Send My Reply 💌</button>
-            </form>
-        </section>
 
-        <footer style="padding: 40px; opacity: 0.5; font-size: 0.8rem;">
-            Always Yours. ❤️
-        </footer>
-    </div>
-
-    <script>
-        const sarcasmMessages = [
-            "Huh? Click Yes na!",
-            "Seriously? 🤨",
-            "Bro... why? 💀",
-            "But... I spent hours on this! 😭",
-            "Are you testing my patience? lol",
-            "Nice try, but No is not an option.",
-            "Bro, seriously? Again? 😂",
-            "Okay, now you're just being mean 🥺",
-            "Click YES or I'll eat your ice cream 🍦",
-            "ERROR: 'No' button is broken. Use 'Yes'."
-        ];
-        let sarcasmIndex = 0;
-
-        function openGift() {
-            gsap.to("#gift-overlay", { y: "-100%", duration: 1.2, ease: "power4.inOut" });
-            document.querySelector('.container').style.display = "block";
-            createPetals();
-            // Start Music (Auto-play might be blocked by browser until first click)
-            const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); // Example music
-            // Note: You can replace with a YouTube embed if preferred
-        }
-
-        function sarcasmLoop() {
-            const noBtn = document.getElementById('no-game');
-            noBtn.innerText = sarcasmMessages[sarcasmIndex];
-            sarcasmIndex = (sarcasmIndex + 1) % sarcasmMessages.length;
-            
-            // Move the button a bit
-            const x = Math.random() * 50 - 25;
-            const y = Math.random() * 50 - 25;
-            noBtn.style.transform = `translate(${x}px, ${y}px) translateX(-50%)`;
-        }
-
-        function showTrueLove() {
-            document.getElementById('final-letter').style.display = "block";
-            document.getElementById('no-game').style.display = "none";
-            gsap.from("#final-letter", { opacity: 0, y: 20, duration: 1 });
-            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-        }
-
-        function createPetals() {
-            setInterval(() => {
-                const petal = document.createElement('div');
-                petal.innerHTML = "🌸";
-                petal.classList.add('petal');
-                petal.style.left = Math.random() * 100 + "vw";
-                petal.style.fontSize = Math.random() * 20 + 10 + "px";
-                document.body.appendChild(petal);
-
-                gsap.to(petal, {
-                    y: window.innerHeight + 100,
-                    x: (Math.random() - 0.5) * 200,
-                    rotation: 360,
-                    duration: Math.random() * 5 + 5,
-                    ease: "none",
-                    onComplete: () => petal.remove()
-                });
-            }, 300);
+                // Performance check: limit active petals
+                if(document.querySelectorAll('.petal').length > 30) {
+                    document.querySelector('.petal').remove();
+                }
+            }, 400);
         }
     </script>
 </body>
