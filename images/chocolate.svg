@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 94" role="img" aria-labelledby="title">
+<title id="title">A little wrapped chocolate</title>
+<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1f5"/><stop offset=".48" stop-color="#e981a1"/><stop offset="1" stop-color="#bd4268"/></linearGradient><linearGradient id="cocoa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#87513e"/><stop offset="1" stop-color="#4a2926"/></linearGradient></defs>
+<path d="M19 25L6 17L8 39L20 45ZM61 25L74 17L72 39L60 45ZM19 57L7 62L12 82L24 72ZM61 57L73 62L68 82L56 72Z" fill="url(#foil)" stroke="#d56b8d" stroke-width="2"/>
+<rect x="17" y="19" width="46" height="55" rx="9" fill="url(#foil)" stroke="#bd4268" stroke-width="2"/>
+<rect x="24" y="28" width="32" height="37" rx="5" fill="url(#cocoa)" stroke="#5c3028" stroke-width="2"/>
+<path d="M24 40H56M24 53H56M35 28V65M46 28V65" stroke="#c99a72" stroke-width="1.6" opacity=".9"/>
+<path d="M28 31H33M39 31H44M50 31H54M28 44H33M39 44H44M50 44H54M28 57H33M39 57H44M50 57H54" stroke="#d9b38e" stroke-width="1" opacity=".8"/>
+<path d="M34 17Q40 10 46 17" fill="none" stroke="#fff4f6" stroke-width="2" stroke-linecap="round"/>
+</svg>
